@@ -1,7 +1,7 @@
 name = "DECUHR"
 uuid = "d5c0ea0e-a2e6-4e56-a5f3-17f3ec7c9d22"
-authors = ["Jean-François Barthélémy <jean-francois.barthelemy@cerema.fr>"]
 version = "0.4.0"
+authors = ["Jean-François Barthélémy <jean-francois.barthelemy@cerema.fr>"]
 
 [deps]
 Integrals = "de52edbc-65ea-441a-8357-d3a637375a31"
@@ -10,12 +10,8 @@ SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
 [compat]
 Aqua = "0.8"
 ForwardDiff = "1"
-# The override of `Integrals.__solve` and the `__solvebp_call` hook use internal
-# functions of Integrals.jl, so its bound admits the minor releases tested only.
-Integrals = "~5.4, ~5.5"
+Integrals = "5"
 SciMLBase = "2, 3"
-# A standard library, versioned with Julia; the bound constrains nothing that
-# `julia` below does not already. Declared because Aqua asks for it.
 Test = "1"
 julia = "1.13"
 
@@ -25,6 +21,4 @@ ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-# `Integrals` is a main dependency and so already on the test load path, which
-# is why it is not listed here.
 test = ["Aqua", "ForwardDiff", "Test"]
